@@ -3,27 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flora — цветочный магазин</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Stella Flore — цветочный магазин</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --cream: #faf8f5;
-    --dark: #2c2c2c;
-    --accent: #c9a87c;
-    --accent2: #d4b896;
-    --muted: #8a8580;
-    --light: #f0ece6;
-  }
-
   html { scroll-behavior: smooth; }
 
+  :root {
+    --bg: #faf8f5;
+    --dark: #2c2825;
+    --gold: #b8944a;
+    --gold-light: #d4b87a;
+    --cream: #3a3530;
+    --muted: #8a827a;
+    --light: #f0ece6;
+    --blush: #e8d5cc;
+    --sage: #c5cdb8;
+  }
+
   body {
-    font-family: 'Montserrat', sans-serif;
-    color: var(--dark);
-    background: var(--cream);
+    font-family: 'Raleway', sans-serif;
+    color: var(--cream);
+    background: var(--bg);
     line-height: 1.6;
+    overflow-x: hidden;
   }
 
   /* ===== HEADER ===== */
@@ -33,45 +36,64 @@
     left: 0;
     width: 100%;
     z-index: 100;
-    padding: 20px 60px;
+    padding: 24px 60px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: background 0.3s, box-shadow 0.3s;
+    transition: all 0.4s;
   }
   header.scrolled {
     background: rgba(250,248,245,0.95);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 1px 20px rgba(0,0,0,0.05);
+    backdrop-filter: blur(12px);
+    padding: 16px 60px;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.05);
   }
   .logo {
-    font-family: 'Cormorant', serif;
-    font-size: 28px;
-    font-weight: 500;
-    letter-spacing: 4px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 8px;
     text-transform: uppercase;
     color: var(--dark);
     text-decoration: none;
   }
-  nav { display: flex; gap: 36px; }
+  nav { display: flex; gap: 40px; }
   nav a {
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--muted);
     text-decoration: none;
     transition: color 0.3s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
   }
   nav a:hover { color: var(--dark); }
+  nav a:hover::after { width: 100%; }
   .header-cta {
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 500;
-    letter-spacing: 1px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
     color: var(--dark);
     text-decoration: none;
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 2px;
+    border: 1px solid var(--gold);
+    padding: 12px 32px;
+    transition: all 0.4s;
+  }
+  .header-cta:hover {
+    background: var(--gold);
+    color: #fff;
   }
 
   /* ===== HERO ===== */
@@ -79,250 +101,525 @@
     height: 100vh;
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
     position: relative;
     overflow: hidden;
   }
   .hero-bg {
     position: absolute;
     inset: 0;
-    background: url('https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=1920&q=80') center/cover;
-    filter: brightness(0.7);
+  }
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(250,248,245,0.92) 0%, rgba(250,248,245,0.6) 50%, transparent 100%);
   }
   .hero-content {
     position: relative;
     z-index: 2;
-    color: #fff;
-    max-width: 700px;
-    padding: 0 20px;
+    padding: 0 80px;
+    max-width: 600px;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
   }
   .hero-content h1 {
-    font-family: 'Cormorant', serif;
-    font-size: 72px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 68px;
     font-weight: 300;
     line-height: 1.1;
-    margin-bottom: 24px;
-    letter-spacing: 2px;
+    margin-bottom: 28px;
+    color: var(--dark);
+  }
+  .hero-content h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
   }
   .hero-content p {
     font-size: 15px;
     font-weight: 300;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 40px;
-    opacity: 0.85;
-  }
-  .btn {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.6);
-    padding: 16px 48px;
-    transition: all 0.4s;
-  }
-  .btn:hover {
-    background: #fff;
-    color: var(--dark);
-  }
-  .btn-dark {
-    color: var(--dark);
-    border-color: var(--dark);
-  }
-  .btn-dark:hover {
-    background: var(--dark);
-    color: #fff;
-  }
-
-  /* ===== SECTIONS ===== */
-  section {
-    padding: 120px 60px;
-  }
-  .section-title {
-    font-family: 'Cormorant', serif;
-    font-size: 48px;
-    font-weight: 300;
-    text-align: center;
-    margin-bottom: 16px;
-  }
-  .section-sub {
-    text-align: center;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 3px;
-    text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 60px;
+    max-width: 400px;
+    line-height: 1.9;
+    margin-bottom: 40px;
   }
+  .hero-buttons { display: flex; gap: 16px; }
+  .btn-primary {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--gold);
+    text-decoration: none;
+    padding: 16px 40px;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: #a07d38; }
+  .btn-secondary {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dark);
+    text-decoration: none;
+    padding: 16px 40px;
+    border: 1px solid #ccc;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--dark); }
+
+  /* ===== PETALS ===== */
+  .petals {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .petal {
+    position: absolute;
+    top: -100px;
+    background: rgba(210, 140, 155, 0.55);
+    border-radius: 50% 0 50% 0;
+    animation: fall linear infinite;
+    opacity: 0;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+  }
+  .petal:nth-child(1)  { left: 5%;  width: 50px; height: 70px; animation-duration: 9s;  animation-delay: 0s;    background: rgba(210,130,145,0.5); }
+  .petal:nth-child(2)  { left: 15%; width: 65px; height: 90px; animation-duration: 11s; animation-delay: 2s;    background: rgba(200,120,140,0.45); }
+  .petal:nth-child(3)  { left: 28%; width: 55px; height: 78px; animation-duration: 10s; animation-delay: 1s;    background: rgba(220,145,160,0.55); }
+  .petal:nth-child(4)  { left: 42%; width: 70px; height: 98px; animation-duration: 12s; animation-delay: 3s;    background: rgba(195,115,130,0.4); }
+  .petal:nth-child(5)  { left: 55%; width: 45px; height: 64px; animation-duration: 8s;  animation-delay: 0.5s;  background: rgba(215,135,150,0.5); }
+  .petal:nth-child(6)  { left: 68%; width: 60px; height: 84px; animation-duration: 10s; animation-delay: 2.5s;  background: rgba(205,125,142,0.48); }
+  .petal:nth-child(7)  { left: 80%; width: 52px; height: 74px; animation-duration: 9s;  animation-delay: 1.5s;  background: rgba(218,140,155,0.52); }
+  .petal:nth-child(8)  { left: 92%; width: 48px; height: 68px; animation-duration: 11s; animation-delay: 3.5s;  background: rgba(200,118,135,0.45); }
+  .petal:nth-child(9)  { left: 10%; width: 58px; height: 82px; animation-duration: 10s; animation-delay: 4s;    background: rgba(212,132,148,0.5); }
+  .petal:nth-child(10) { left: 50%; width: 42px; height: 60px; animation-duration: 8.5s;animation-delay: 0.8s;  background: rgba(225,148,162,0.48); }
 
   /* ===== ABOUT ===== */
   .about {
+    padding: 120px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 80px;
     align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
   }
   .about-img {
     width: 100%;
     aspect-ratio: 3/4;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 2px;
+  }
+  .about-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .about-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
   }
   .about-text h2 {
-    font-family: 'Cormorant', serif;
+    font-family: 'Cormorant Garamond', serif;
     font-size: 42px;
     font-weight: 300;
-    margin-bottom: 24px;
     line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--dark);
   }
+  .about-text h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
   .about-text p {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 300;
     color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 16px;
+    line-height: 1.9;
+    margin-bottom: 14px;
   }
 
   /* ===== CATALOG ===== */
+  .catalog {
+    padding: 100px 60px 120px;
+    background: var(--light);
+  }
+  .catalog-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .catalog-header .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .catalog-header .tag::before,
+  .catalog-header .tag::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .catalog-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 300;
+    color: var(--dark);
+  }
   .catalog-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    gap: 24px;
     max-width: 1200px;
     margin: 0 auto;
   }
   .card {
     text-decoration: none;
-    color: var(--dark);
-    transition: transform 0.3s;
+    color: var(--cream);
+    background: var(--bg);
+    overflow: hidden;
+    transition: all 0.4s;
+    position: relative;
   }
-  .card:hover { transform: translateY(-4px); }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  }
   .card-img {
     width: 100%;
     aspect-ratio: 4/5;
     object-fit: cover;
-    border-radius: 4px;
-    margin-bottom: 20px;
+    transition: transform 0.6s;
   }
+  .card:hover .card-img { transform: scale(1.03); }
+  .card-body { padding: 20px 24px; }
   .card-name {
-    font-family: 'Cormorant', serif;
+    font-family: 'Cormorant Garamond', serif;
     font-size: 22px;
     font-weight: 500;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+    color: var(--dark);
   }
   .card-price {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 400;
-    color: var(--accent);
+    color: var(--gold);
     letter-spacing: 1px;
   }
 
   /* ===== SERVICES ===== */
   .services {
-    background: var(--light);
+    padding: 120px 60px;
+  }
+  .services-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .services-header .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .services-header .tag::before,
+  .services-header .tag::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .services-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 300;
+    color: var(--dark);
   }
   .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+    gap: 48px;
     max-width: 1000px;
     margin: 0 auto;
     text-align: center;
   }
   .service-icon {
-    font-size: 40px;
-    margin-bottom: 20px;
+    width: 72px;
+    height: 72px;
+    background: var(--light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
   }
   .service-name {
-    font-family: 'Cormorant', serif;
+    font-family: 'Cormorant Garamond', serif;
     font-size: 24px;
     font-weight: 500;
     margin-bottom: 12px;
+    color: var(--dark);
   }
   .service-desc {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 300;
     color: var(--muted);
-    line-height: 1.7;
+    line-height: 1.8;
   }
+
+  /* ===== INSTAGRAM ===== */
+  .instagram {
+    padding: 100px 60px;
+    background: var(--light);
+    text-align: center;
+  }
+  .instagram .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .instagram .tag::before,
+  .instagram .tag::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .instagram h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    color: var(--dark);
+  }
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .insta-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 2px;
+    transition: opacity 0.3s;
+    cursor: pointer;
+  }
+  .insta-img:hover { opacity: 0.85; }
 
   /* ===== CONTACTS ===== */
   .contacts {
+    padding: 120px 60px;
+  }
+  .contacts-inner {
+    max-width: 1100px;
+    margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 80px;
-    max-width: 1000px;
-    margin: 0 auto;
+    align-items: center;
   }
-  .contacts h2 {
-    font-family: 'Cormorant', serif;
-    font-size: 42px;
-    font-weight: 300;
-    margin-bottom: 24px;
-  }
-  .contact-item {
-    margin-bottom: 20px;
-  }
-  .contact-label {
+  .contacts-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 3px;
+    letter-spacing: 5px;
     text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 6px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .contacts-tag::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .contacts h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    margin-bottom: 32px;
+    color: var(--dark);
+  }
+  .contact-item { margin-bottom: 28px; }
+  .contact-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
   }
   .contact-value {
     font-size: 15px;
     font-weight: 300;
-    color: var(--dark);
+    color: var(--cream);
+    line-height: 1.7;
   }
   .contact-value a {
-    color: var(--dark);
+    color: var(--cream);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.3s;
+    transition: color 0.3s;
   }
-  .contact-value a:hover {
-    border-color: var(--accent);
-  }
+  .contact-value a:hover { color: var(--gold); }
 
   /* ===== FOOTER ===== */
   footer {
     text-align: center;
-    padding: 40px 60px;
-    border-top: 1px solid var(--light);
+    padding: 48px 60px;
+    border-top: 1px solid rgba(184,148,74,0.15);
   }
   footer p {
-    font-size: 12px;
-    font-weight: 300;
+    font-size: 11px;
+    font-weight: 400;
     color: var(--muted);
-    letter-spacing: 2px;
+    letter-spacing: 3px;
   }
 
   /* ===== RESPONSIVE ===== */
   @media (max-width: 768px) {
     header { padding: 16px 24px; }
     nav { display: none; }
+    .hero-content { padding: 100px 24px 40px; }
     .hero-content h1 { font-size: 42px; }
-    section { padding: 80px 24px; }
-    .about { grid-template-columns: 1fr; gap: 40px; }
+    .about, .contacts-inner { grid-template-columns: 1fr; gap: 40px; }
     .catalog-grid { grid-template-columns: 1fr 1fr; }
     .services-grid { grid-template-columns: 1fr; }
-    .contacts { grid-template-columns: 1fr; }
+    .insta-grid { grid-template-columns: repeat(2, 1fr); }
+    .about, .catalog, .services, .contacts, .instagram { padding: 60px 24px; }
+  }
+</style>
+
+<!-- MODAL -->
+<style>
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal-content {
+    position: relative;
+    max-width: 80vw;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .modal-content img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+  .modal-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.3); }
+  .modal-info {
+    margin-top: 16px;
+    text-align: center;
+  }
+  .modal-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .modal-price {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--gold-light);
+    letter-spacing: 1px;
   }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header id="header">
-  <a href="#" class="logo">Flora</a>
+  <a href="#" class="logo">Stella Flore</a>
   <nav>
     <a href="#about">О нас</a>
     <a href="#catalog">Каталог</a>
@@ -334,74 +631,129 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <h1>Цветы, которые говорят за вас</h1>
-    <p>Букеты на заказ &bull; Доставка по городу</p>
-    <a href="#catalog" class="btn">Смотреть каталог</a>
+  <div class="petals">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
   </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="about">
-    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=800&q=80" alt="О нас" class="about-img">
-    <div class="about-text">
-      <h2>Маленький магазин<br>с большой любовью</h2>
-      <p>Мы — команда, которая верит, что каждый букет должен быть особенным. Работаем со свежими цветами из Голландии, Эквадора и местных теплиц.</p>
-      <p>Собираем букеты вручную, подбираем цветовые гаммы под ваш настроение и повод. От маленьких композиций для стола до свадебных INSTALLATIONS.</p>
-      <a href="#catalog" class="btn btn-dark" style="margin-top: 24px;">Выбрать букет</a>
+  <div class="hero-bg">
+    <!-- ФОТО 1: свадебный букет с парой -->
+    <img src="photos/hero.jpg" alt="Букет">
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Цветочный салон</div>
+    <h1>Красота<br>в каждом <em>лепестке</em></h1>
+    <p>Авторские букеты ручной работы из свежих цветов. Доставка, оформление событий, индивидуальный подход.</p>
+    <div class="hero-buttons">
+      <a href="#catalog" class="btn-primary">Выбрать букет</a>
+      <a href="#contacts" class="btn-secondary">Связаться</a>
     </div>
   </div>
 </section>
 
+<!-- ABOUT -->
+<section class="about" id="about">
+  <!-- ФОТО 2: букет на стуле с туфлями -->
+  <img src="photos/about.jpg" alt="О нас" class="about-img">
+  <div class="about-text">
+    <div class="about-tag">О нас</div>
+    <h2>Цветы — это <em>эмоции</em>, которые можно потрогать</h2>
+    <p>Мы работаем со свежими цветами из Голландии и Эквадора. Каждый букет собирается вручную — с вниманием к деталям и настроению.</p>
+    <p>Наш салон — это место, где красота встречается с качеством. Здесь можно подобрать букет на любой повод или просто порадовать себя.</p>
+  </div>
+</section>
+
 <!-- CATALOG -->
-<section id="catalog">
-  <h2 class="section-title">Популярные букеты</h2>
-  <p class="section-sub">Свежие композиции каждый день</p>
+<section class="catalog" id="catalog">
+  <div class="catalog-header">
+    <div class="tag">Каталог</div>
+    <h2>Популярные букеты</h2>
+  </div>
   <div class="catalog-grid">
     <a href="#" class="card">
-      <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=600&q=80" alt="Нежность" class="card-img">
-      <div class="card-name">Нежность</div>
-      <div class="card-price">от 3 500 ₽</div>
+      <img src="photos/catalog1.jpg" alt="Сиреневый летний" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Сиреневый летний</div>
+        <div class="card-price">от 4 500 ₽</div>
+      </div>
     </a>
     <a href="#" class="card">
-      <img src="https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=600&q=80" alt="Весеннее утро" class="card-img">
-      <div class="card-name">Весеннее утро</div>
-      <div class="card-price">от 4 200 ₽</div>
+      <img src="photos/catalog2.jpg" alt="Персиковый теплый" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Персиковый теплый</div>
+        <div class="card-price">от 5 200 ₽</div>
+      </div>
     </a>
     <a href="#" class="card">
-      <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=600&q=80" alt="Полевые" class="card-img">
-      <div class="card-name">Креативные</div>
-      <div class="card-price">от 2 800 ₽</div>
+      <img src="photos/catalog7.jpg" alt="Солнечный" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Солнечный</div>
+        <div class="card-price">от 6 800 ₽</div>
+      </div>
     </a>
     <a href="#" class="card">
-      <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=600&q=80" alt="Роскошь" class="card-img">
-      <div class="card-name">Роскошь</div>
-      <div class="card-price">от 6 500 ₽</div>
+      <img src="photos/catalog4.jpg" alt="Пастельный" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Пастельный</div>
+        <div class="card-price">от 5 500 ₽</div>
+      </div>
     </a>
     <a href="#" class="card">
-      <img src="https://images.unsplash.com/photo-1518882462567-65e2e5214a56?w=600&q=80" alt="Романтика" class="card-img">
-      <div class="card-name">Романтика</div>
-      <div class="card-price">от 5 000 ₽</div>
+      <img src="photos/catalog5.jpg" alt="Страстный" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Страстный</div>
+        <div class="card-price">от 4 000 ₽</div>
+      </div>
     </a>
     <a href="#" class="card">
-      <img src="https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=600&q=80" alt="Классический" class="card-img">
-      <div class="card-name">Классический</div>
-      <div class="card-price">от 2 200 ₽</div>
+      <img src="photos/catalog6.jpg" alt="Бело-розовая нежность" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Бело-розовая нежность</div>
+        <div class="card-price">от 3 800 ₽</div>
+      </div>
+    </a>
+    <a href="#" class="card">
+      <img src="photos/catalog3.jpg" alt="Спонтанный" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Спонтанный</div>
+        <div class="card-price">от 4 200 ₽</div>
+      </div>
+    </a>
+    <a href="#" class="card">
+      <img src="photos/catalog8.jpg" alt="Дерзкий" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Дерзкий</div>
+        <div class="card-price">от 7 500 ₽</div>
+      </div>
+    </a>
+    <a href="#" class="card">
+      <img src="photos/catalog9.jpg" alt="Соблазнительный шарм" class="card-img">
+      <div class="card-body">
+        <div class="card-name">Соблазнительный шарм</div>
+        <div class="card-price">от 5 000 ₽</div>
+      </div>
     </a>
   </div>
 </section>
 
 <!-- SERVICES -->
-<section id="services" class="services">
-  <h2 class="section-title">Что мы предлагаем</h2>
-  <p class="section-sub">Полный спектр цветочных услуг</p>
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="tag">Услуги</div>
+    <h2>Что мы предлагаем</h2>
+  </div>
   <div class="services-grid">
     <div>
       <div class="service-icon">💐</div>
       <div class="service-name">Букеты на заказ</div>
-      <div class="service-desc">Соберём композицию под ваш вкус, бюджет и повод. От мини-букетов до масштабных installation.</div>
+      <div class="service-desc">Соберём композицию под ваш вкус, бюджет и повод. От мини-букетов до свадебных installation.</div>
     </div>
     <div>
       <div class="service-icon">🚚</div>
@@ -416,43 +768,95 @@
   </div>
 </section>
 
+<!-- INSTAGRAM -->
+<section class="instagram">
+  <div class="tag">Instagram</div>
+  <h2>@flora.shop</h2>
+  <div class="insta-grid">
+    <img src="photos/clients1.jpg" alt="Instagram" class="insta-img">
+    <img src="photos/clients2.jpg" alt="Instagram" class="insta-img">
+    <img src="photos/clients3.jpg" alt="Instagram" class="insta-img">
+    <img src="photos/clients4.jpg" alt="Instagram" class="insta-img">
+    <img src="photos/clients5.jpg" alt="Instagram" class="insta-img">
+    <img src="photos/clients6.jpg" alt="Instagram" class="insta-img">
+  </div>
+</section>
+
 <!-- CONTACTS -->
-<section id="contacts">
-  <div class="contacts">
+<section class="contacts" id="contacts">
+  <div class="contacts-inner">
     <div>
+      <div class="contacts-tag">Контакты</div>
       <h2>Свяжитесь с нами</h2>
       <div class="contact-item">
         <div class="contact-label">Телефон</div>
-        <div class="contact-value"><a href="tel:+79001234567">+7 (900) 123-45-67</a></div>
+        <div class="contact-value"><a href="tel:+79859978683">+7 (985) 997-86-83</a></div>
       </div>
       <div class="contact-item">
         <div class="contact-label">Instagram</div>
-        <div class="contact-value"><a href="#">@flora.shop</a></div>
+        <div class="contact-value"><a href="#">@stellaflowers</a></div>
       </div>
       <div class="contact-item">
         <div class="contact-label">Адрес</div>
-        <div class="contact-value">ул. Цветочная, 12<br>Ежедневно 9:00 — 21:00</div>
+        <div class="contact-value">Хорошёвское шоссе, 12к1, 1 этаж<br>Метро Беговая (3 выход)<br>Ежедневно 24/7</div>
       </div>
       <div class="contact-item">
         <div class="contact-label">Telegram</div>
-        <div class="contact-value"><a href="#">@flora_shop</a></div>
+        <div class="contact-value"><a href="#">@stellaflowers</a></div>
       </div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:center;">
-      <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600&q=80" alt="Цветы" style="width:100%;border-radius:4px;aspect-ratio:3/4;object-fit:cover;">
+    <div>
+      <img src="photos/end.jpg" alt="Цветы" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;">
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p>&copy; 2026 Flora. Все права защищены.</p>
+  <p>&copy; 2026 Stella Flore. Все права защищены.</p>
 </footer>
 
+<div class="modal-overlay" id="modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <img src="" alt="" id="modalImg">
+    <div class="modal-info">
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-price" id="modalPrice"></div>
+    </div>
+  </div>
+</div>
+
 <script>
-  // Header scroll effect
   window.addEventListener('scroll', () => {
     document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  const modalName = document.getElementById('modalName');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalClose = document.getElementById('modalClose');
+
+  document.querySelectorAll('.catalog-grid .card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      e.preventDefault();
+      const img = card.querySelector('.card-img');
+      const name = card.querySelector('.card-name').textContent;
+      const price = card.querySelector('.card-price').textContent;
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+      modalName.textContent = name;
+      modalPrice.textContent = price;
+      modal.classList.add('active');
+    });
+  });
+
+  modalClose.addEventListener('click', () => modal.classList.remove('active'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') modal.classList.remove('active');
   });
 </script>
 
