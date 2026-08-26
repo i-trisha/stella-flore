@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flora — цветочный магазин</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  :root {
+    --black: #faf8f5;
+    --dark: #2c2c2c;
+    --gold: #b8944a;
+    --gold-light: #d4b87a;
+    --cream: #3a3530;
+    --white: #fefefe;
+    --muted: #777;
+    --bg: #faf8f5;
+    --card-bg: #f0ece6;
+  }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    color: var(--cream);
+    background: var(--bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s;
+  }
+  header.scrolled {
+    background: rgba(250,248,245,0.95);
+    backdrop-filter: blur(12px);
+    padding: 16px 60px;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  nav { display: flex; gap: 40px; }
+  nav a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  nav a:hover { color: var(--dark); }
+  nav a:hover::after { width: 100%; }
+  .header-cta {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 12px 32px;
+    transition: all 0.4s;
+  }
+  .header-cta:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  .hero-left {
+    flex: 1;
+    padding: 0 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .hero-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 32px;
+    color: var(--dark);
+  }
+  .hero-left h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-left p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .hero-right {
+    flex: 1;
+    height: 100vh;
+    position: relative;
+    background: #e8e0d4;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--bg) 0%, rgba(250,248,245,0.3) 50%, transparent 100%);
+  }
+
+  /* ===== FALLING PETALS ===== */
+  .petals {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .petal {
+    position: absolute;
+    top: -100px;
+    width: 72px;
+    height: 96px;
+    background: rgba(210, 120, 140, 0.7);
+    border-radius: 50% 0 50% 0;
+    animation: fall linear infinite;
+    opacity: 0;
+  }
+  @keyframes fall {
+    0% {
+      transform: translateY(0) rotate(0deg) translateX(0);
+      opacity: 0;
+    }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.7; }
+    100% {
+      transform: translateY(110vh) rotate(720deg) translateX(80px);
+      opacity: 0;
+    }
+  }
+  .petal:nth-child(1)  { left: 5%;  width: 56px; height: 80px; animation-duration: 8s;  animation-delay: 0s;    background: rgba(220, 100, 120, 0.75); }
+  .petal:nth-child(2)  { left: 12%; width: 80px; height: 112px; animation-duration: 10s; animation-delay: 1.5s;  background: rgba(200, 90, 110, 0.7); }
+  .petal:nth-child(3)  { left: 22%; width: 64px; height: 88px; animation-duration: 9s;  animation-delay: 0.8s;  background: rgba(230, 110, 130, 0.8); }
+  .petal:nth-child(4)  { left: 35%; width: 88px; height: 120px; animation-duration: 11s; animation-delay: 2.5s;  background: rgba(190, 85, 105, 0.65); }
+  .petal:nth-child(5)  { left: 45%; width: 48px; height: 72px; animation-duration: 7s;  animation-delay: 0.3s;  background: rgba(215, 95, 115, 0.75); }
+  .petal:nth-child(6)  { left: 55%; width: 72px; height: 96px; animation-duration: 9.5s;animation-delay: 3s;    background: rgba(240, 105, 125, 0.7); }
+  .petal:nth-child(7)  { left: 65%; width: 60px; height: 84px; animation-duration: 8.5s;animation-delay: 1s;    background: rgba(205, 88, 108, 0.75); }
+  .petal:nth-child(8)  { left: 72%; width: 80px; height: 104px; animation-duration: 10.5s;animation-delay: 2s;   background: rgba(225, 100, 120, 0.7); }
+  .petal:nth-child(9)  { left: 82%; width: 52px; height: 76px; animation-duration: 7.5s;animation-delay: 0.5s;  background: rgba(235, 95, 115, 0.72); }
+  .petal:nth-child(10) { left: 90%; width: 68px; height: 92px; animation-duration: 9s;  animation-delay: 1.8s;  background: rgba(195, 85, 105, 0.75); }
+  .petal:nth-child(11) { left: 8%;  width: 76px; height: 100px; animation-duration: 10s; animation-delay: 3.5s;  background: rgba(218, 92, 112, 0.68); }
+  .petal:nth-child(12) { left: 40%; width: 56px; height: 80px; animation-duration: 8s;  animation-delay: 2.2s;  background: rgba(228, 108, 128, 0.73); }
+  .petal:nth-child(13) { left: 60%; width: 84px; height: 116px; animation-duration: 11.5s;animation-delay: 0.7s; background: rgba(200, 88, 108, 0.7); }
+  .petal:nth-child(14) { left: 28%; width: 64px; height: 88px; animation-duration: 9s;  animation-delay: 4s;    background: rgba(232, 100, 120, 0.72); }
+  .petal:nth-child(15) { left: 78%; width: 72px; height: 100px; animation-duration: 8.5s;animation-delay: 1.3s;  background: rgba(208, 90, 110, 0.7); }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 60px 0;
+  }
+  .divider-line {
+    width: 80px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+  .divider-icon {
+    font-size: 18px;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    padding: 80px 60px 120px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: -16px;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--gold);
+    opacity: 0.4;
+    z-index: 0;
+  }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+  }
+  .about-text .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--dark);
+  }
+  .about-text h2 em { font-style: italic; color: var(--gold); }
+  .about-text p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  /* ===== CATALOG ===== */
+  .catalog {
+    padding: 80px 60px 120px;
+    background: var(--card-bg);
+  }
+  .catalog-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .catalog-header .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .catalog-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 400;
+    color: var(--dark);
+  }
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .card {
+    text-decoration: none;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s;
+  }
+  .card:hover { transform: translateY(-6px); }
+  .card-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    transition: transform 0.6s;
+  }
+  .card:hover .card-img { transform: scale(1.04); }
+  .card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px;
+    background: linear-gradient(transparent, rgba(255,255,255,0.92));
+  }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--dark);
+  }
+  .card-price {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* ===== SERVICES ===== */
+  .services {
+    padding: 120px 60px;
+    text-align: center;
+  }
+  .services .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .services h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 400;
+    margin-bottom: 60px;
+    color: var(--dark);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .service-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    filter: grayscale(0.3);
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: var(--dark);
+  }
+  .service-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ===== CONTACTS ===== */
+  .contacts {
+    padding: 120px 60px;
+    background: var(--bg);
+  }
+  .contacts-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .contacts .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .contacts h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 32px;
+    color: var(--dark);
+  }
+  .contact-item { margin-bottom: 24px; }
+  .contact-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .contact-value {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.7;
+  }
+  .contact-value a {
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .contact-value a:hover { border-color: var(--gold); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px 60px;
+    border-top: 1px solid rgba(201,169,110,0.2);
+  }
+  footer p {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 3px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    header { padding: 16px 24px; }
+    nav { display: none; }
+    .hero { flex-direction: column; }
+    .hero-left { padding: 120px 24px 40px; }
+    .hero-right { height: 50vh; width: 100%; position: relative; }
+    .hero-img-overlay { background: linear-gradient(180deg, var(--bg) 0%, transparent 30%); }
+    .hero-left h1 { font-size: 40px; }
+    .about, .contacts-inner { grid-template-columns: 1fr; }
+    .catalog-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    section, .catalog, .contacts, .services { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <a href="#" class="logo">Flora</a>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#services">Услуги</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a href="#contacts" class="header-cta">Заказать</a>
+</header>
+
+<section class="hero">
+  <div class="petals">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+  </div>
+  <div class="hero-left">
+    <div class="hero-tag">Цветочный салон</div>
+    <h1>Красота<br>в каждом <em>лепестке</em></h1>
+    <p>Авторские букеты ручной работы из свежих цветов. Доставка, оформление событий, индивидуальный подход к каждому заказу.</p>
+    <a href="#catalog" class="header-cta">Выбрать букет</a>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=1200&q=80" alt="Букет" class="hero-img">
+    <div class="hero-img-overlay"></div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-icon">&#10043;</div>
+  <div class="divider-line"></div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-img-wrap">
+    <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=800&q=80" alt="О нас" class="about-img">
+  </div>
+  <div class="about-text">
+    <div class="tag">О нас</div>
+    <h2>Цветы — это <em>эмоции</em>, которые можно потрогать</h2>
+    <p>Мы работаем с лучшими поставщиками из Голландии и Эквадора. Каждый букет собирается вручную — с вниманием к деталям, цветовым сочетаниям и настроению.</p>
+    <p>Наш салон — это место, где красота встречается с качеством. Здесь можно подобрать букет на любой повод или просто порадовать себя.</p>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="catalog-header">
+    <div class="tag">Каталог</div>
+    <h2>Популярные букеты</h2>
+  </div>
+  <div class="catalog-grid">
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=600&q=80" alt="Нежность" class="card-img">
+      <div class="card-overlay">
+        <div class="card-name">Нежность</div>
+        <div class="card-price">от 3 500 ₽</div>
+      </div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?w=600&q=80" alt="Весеннее утро" class="card-img">
+      <div class="card-overlay">
+        <div class="card-name">Весеннее утро</div>
+        <div class="card-price">от 4 200 ₽</div>
+      </div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=600&q=80" alt="Креативные" class="card-img">
+      <div class="card-overlay">
+        <div class="card-name">Креативные</div>
+        <div class="card-price">от 2 800 ₽</div>
+      </div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=600&q=80" alt="Роскошь" class="card-img">
+      <div class="card-overlay">
+        <div class="card-name">Роскошь</div>
+        <div class="card-price">от 6 500 ₽</div>
+      </div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600&q=80" alt="Романтика" class="card-img">
+      <div class="card-overlay">
+        <div class="card-name">Романтика</div>
+        <div class="card-price">от 5 000 ₽</div>
+      </div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=600&q=80" alt="Классический" class="card-img">
+      <div class="card-overlay">
+        <div class="card-name">Классический</div>
+        <div class="card-price">от 2 200 ₽</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="tag">Услуги</div>
+  <h2>Что мы предлагаем</h2>
+  <div class="services-grid">
+    <div>
+      <div class="service-icon">💐</div>
+      <div class="service-name">Букеты на заказ</div>
+      <div class="service-desc">Соберём композицию под ваш вкус, бюджет и повод. От мини-букетов до масштабных installation.</div>
+    </div>
+    <div>
+      <div class="service-icon">🚚</div>
+      <div class="service-name">Доставка</div>
+      <div class="service-desc">Привезём вовремя. Бесплатная доставка при заказе от 5 000 ₽. Точный 시간 — по договорённости.</div>
+    </div>
+    <div>
+      <div class="service-icon">💍</div>
+      <div class="service-name">Свадьбы и события</div>
+      <div class="service-desc">Оформление зала, арки, бутоньерки, россыпь лепестков. Полное сопровождение вашего дня.</div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="contacts-inner">
+    <div>
+      <div class="tag">Контакты</div>
+      <h2>Свяжитесь с нами</h2>
+      <div class="contact-item">
+        <div class="contact-label">Телефон</div>
+        <div class="contact-value"><a href="tel:+79001234567">+7 (900) 123-45-67</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value"><a href="#">@flora.shop</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Адрес</div>
+        <div class="contact-value">ул. Цветочная, 12<br>Ежедневно 9:00 — 21:00</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Telegram</div>
+        <div class="contact-value"><a href="#">@flora_shop</a></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;">
+      <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600&q=80" alt="Цветы" style="width:100%;aspect-ratio:3/4;object-fit:cover;">
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Flora. Все права защищены.</p>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+
+</body>
+</html>

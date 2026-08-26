@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flora — цветочный магазин</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #faf8f5;
+    --dark: #2c2c2c;
+    --accent: #c9a87c;
+    --accent2: #d4b896;
+    --muted: #8a8580;
+    --light: #f0ece6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--dark);
+    background: var(--cream);
+    line-height: 1.6;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  header.scrolled {
+    background: rgba(250,248,245,0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 20px rgba(0,0,0,0.05);
+  }
+  .logo {
+    font-family: 'Cormorant', serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  nav { display: flex; gap: 36px; }
+  nav a {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--dark); }
+  .header-cta {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=1920&q=80') center/cover;
+    filter: brightness(0.7);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    max-width: 700px;
+    padding: 0 20px;
+  }
+  .hero-content h1 {
+    font-family: 'Cormorant', serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+  }
+  .hero-content p {
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0.85;
+  }
+  .btn {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.6);
+    padding: 16px 48px;
+    transition: all 0.4s;
+  }
+  .btn:hover {
+    background: #fff;
+    color: var(--dark);
+  }
+  .btn-dark {
+    color: var(--dark);
+    border-color: var(--dark);
+  }
+  .btn-dark:hover {
+    background: var(--dark);
+    color: #fff;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 120px 60px;
+  }
+  .section-title {
+    font-family: 'Cormorant', serif;
+    font-size: 48px;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 60px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  .about-text h2 {
+    font-family: 'Cormorant', serif;
+    font-size: 42px;
+    font-weight: 300;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  .about-text p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  /* ===== CATALOG ===== */
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .card {
+    text-decoration: none;
+    color: var(--dark);
+    transition: transform 0.3s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .card-name {
+    font-family: 'Cormorant', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .card-price {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--accent);
+    letter-spacing: 1px;
+  }
+
+  /* ===== SERVICES ===== */
+  .services {
+    background: var(--light);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .service-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+  .service-name {
+    font-family: 'Cormorant', serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ===== CONTACTS ===== */
+  .contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .contacts h2 {
+    font-family: 'Cormorant', serif;
+    font-size: 42px;
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .contact-item {
+    margin-bottom: 20px;
+  }
+  .contact-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .contact-value {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--dark);
+  }
+  .contact-value a {
+    color: var(--dark);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .contact-value a:hover {
+    border-color: var(--accent);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 40px 60px;
+    border-top: 1px solid var(--light);
+  }
+  footer p {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 2px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    header { padding: 16px 24px; }
+    nav { display: none; }
+    .hero-content h1 { font-size: 42px; }
+    section { padding: 80px 24px; }
+    .about { grid-template-columns: 1fr; gap: 40px; }
+    .catalog-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contacts { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="logo">Flora</a>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#services">Услуги</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a href="#contacts" class="header-cta">Заказать</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1>Цветы, которые говорят за вас</h1>
+    <p>Букеты на заказ &bull; Доставка по городу</p>
+    <a href="#catalog" class="btn">Смотреть каталог</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=800&q=80" alt="О нас" class="about-img">
+    <div class="about-text">
+      <h2>Маленький магазин<br>с большой любовью</h2>
+      <p>Мы — команда, которая верит, что каждый букет должен быть особенным. Работаем со свежими цветами из Голландии, Эквадора и местных теплиц.</p>
+      <p>Собираем букеты вручную, подбираем цветовые гаммы под ваш настроение и повод. От маленьких композиций для стола до свадебных INSTALLATIONS.</p>
+      <a href="#catalog" class="btn btn-dark" style="margin-top: 24px;">Выбрать букет</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <h2 class="section-title">Популярные букеты</h2>
+  <p class="section-sub">Свежие композиции каждый день</p>
+  <div class="catalog-grid">
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=600&q=80" alt="Нежность" class="card-img">
+      <div class="card-name">Нежность</div>
+      <div class="card-price">от 3 500 ₽</div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=600&q=80" alt="Весеннее утро" class="card-img">
+      <div class="card-name">Весеннее утро</div>
+      <div class="card-price">от 4 200 ₽</div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=600&q=80" alt="Полевые" class="card-img">
+      <div class="card-name">Креативные</div>
+      <div class="card-price">от 2 800 ₽</div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=600&q=80" alt="Роскошь" class="card-img">
+      <div class="card-name">Роскошь</div>
+      <div class="card-price">от 6 500 ₽</div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1518882462567-65e2e5214a56?w=600&q=80" alt="Романтика" class="card-img">
+      <div class="card-name">Романтика</div>
+      <div class="card-price">от 5 000 ₽</div>
+    </a>
+    <a href="#" class="card">
+      <img src="https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=600&q=80" alt="Классический" class="card-img">
+      <div class="card-name">Классический</div>
+      <div class="card-price">от 2 200 ₽</div>
+    </a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <h2 class="section-title">Что мы предлагаем</h2>
+  <p class="section-sub">Полный спектр цветочных услуг</p>
+  <div class="services-grid">
+    <div>
+      <div class="service-icon">💐</div>
+      <div class="service-name">Букеты на заказ</div>
+      <div class="service-desc">Соберём композицию под ваш вкус, бюджет и повод. От мини-букетов до масштабных installation.</div>
+    </div>
+    <div>
+      <div class="service-icon">🚚</div>
+      <div class="service-name">Доставка</div>
+      <div class="service-desc">Привезём вовремя. Бесплатная доставка при заказе от 5 000 ₽. Точный 시간 — по договорённости.</div>
+    </div>
+    <div>
+      <div class="service-icon">💍</div>
+      <div class="service-name">Свадьбы и события</div>
+      <div class="service-desc">Оформление зала, арки, бутоньерки, россыпь лепестков. Полное сопровождение вашего дня.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="contacts">
+    <div>
+      <h2>Свяжитесь с нами</h2>
+      <div class="contact-item">
+        <div class="contact-label">Телефон</div>
+        <div class="contact-value"><a href="tel:+79001234567">+7 (900) 123-45-67</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value"><a href="#">@flora.shop</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Адрес</div>
+        <div class="contact-value">ул. Цветочная, 12<br>Ежедневно 9:00 — 21:00</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Telegram</div>
+        <div class="contact-value"><a href="#">@flora_shop</a></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;">
+      <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=600&q=80" alt="Цветы" style="width:100%;border-radius:4px;aspect-ratio:3/4;object-fit:cover;">
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Flora. Все права защищены.</p>
+</footer>
+
+<script>
+  // Header scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+
+</body>
+</html>
